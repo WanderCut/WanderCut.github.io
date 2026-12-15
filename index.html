@@ -407,9 +407,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:va
 .cursor-glow{position:fixed;pointer-events:none;z-index:1;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(242,92,59,0.1) 0%,transparent 65%);transform:translate(-50%,-50%);transition:opacity 0.4s;will-change:transform;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 4rem;background:rgba(255,255,255,0.94);border-bottom:1px solid rgba(26,26,26,0.07);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:padding 0.3s,background 0.3s;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 4rem;background:rgba(255,255,255,0.94);border-bottom:1px solid rgba(26,26,26,0.07);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:padding 0.3s,background 0.3s;}
 .logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.35rem;color:var(--dark);letter-spacing:-0.02em;text-decoration:none;flex-shrink:0;display:flex;align-items:center;gap:10px;}
-.logo span{color:var(--coral);}
+.logo .logo-dot{color:var(--coral);}
 .nav-center{display:flex;gap:1.75rem;list-style:none;align-items:center;}
 .nav-center a{text-decoration:none;color:var(--mid);font-size:0.83rem;font-weight:500;transition:color 0.2s;white-space:nowrap;}
 .nav-center a:hover{color:var(--coral);}
@@ -718,9 +718,16 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
 @media(max-width:768px){.about{padding:3.5rem 1.25rem;}.about-facts{grid-template-columns:1fr;}}
 
 /* RESPONSIVE */
+@media(max-width:1180px){
+  nav{padding:1rem 2rem;}
+  .nav-center{gap:1.15rem;}
+  .nav-wa{display:none;}
+}
 @media(max-width:1024px){
   nav{padding:1rem 2rem;}
-  .nav-center{gap:1.25rem;}
+  .nav-center,.nav-wa{display:none;}
+  .nav-right{margin-left:auto;}
+  .hamburger{display:flex;}
   .hero{padding:6rem 2rem 4rem;gap:2rem;}
   .services,.book,.hiw,.faq,.tools,.showreel,.reviews{padding:4.5rem 2rem;}
   .services-grid{grid-template-columns:repeat(2,1fr);}
@@ -828,7 +835,7 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
       <rect width="64" height="64" rx="14" fill="#f25c3b"/>
       <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="38" fill="white">W</text>
     </svg>
-    WanderCut<span>.</span>
+    <span>WanderCut<span class="logo-dot">.</span></span>
   </a>
   <ul class="nav-center">
     <li><a href="#showreel">Showreel</a></li>
