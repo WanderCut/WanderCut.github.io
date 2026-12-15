@@ -435,7 +435,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-conten
 .mobile-menu .m-btn{background:var(--coral);color:white;padding:14px 20px;border-radius:100px;font-weight:600;border-bottom:none;text-align:center;}
 
 /* HERO */
-.hero{min-height:100vh;background:var(--sand);display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;padding:7rem 4rem 5rem;position:relative;overflow:hidden;gap:3rem;}
+.hero{min-height:100vh;background:var(--sand);display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;padding:7rem 4rem 6rem;position:relative;overflow:hidden;gap:3rem;}
 .hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 600px 500px at 80% 20%,rgba(245,166,35,0.09) 0%,transparent 70%),radial-gradient(ellipse 400px 400px at 10% 85%,rgba(242,92,59,0.07) 0%,transparent 70%),radial-gradient(ellipse 300px 300px at 55% 55%,rgba(30,127,203,0.05) 0%,transparent 70%);animation:meshShift 10s ease-in-out infinite alternate;}
 @keyframes meshShift{from{opacity:0.7;}to{opacity:1;}}
 .hero-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
@@ -641,11 +641,11 @@ textarea{min-height:95px;resize:vertical;}
 .success-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--dark);margin-bottom:0.5rem;}
 .success-sub{font-size:0.88rem;color:var(--mid);line-height:1.6;}
 
-/* WA FLOAT */
-.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;display:flex;align-items:center;gap:10px;background:var(--leaf);color:white;padding:13px 20px;border-radius:100px;text-decoration:none;font-size:0.85rem;font-weight:600;box-shadow:0 6px 24px rgba(46,184,122,0.4);transition:all 0.25s;animation:floatBounce 3s ease-in-out infinite;}
+/* FLOATING WA (BOTTOM-RIGHT) */
+.wa-float{position:fixed;bottom:var(--float-bottom,20px);right:1.25rem;z-index:500;display:flex;align-items:center;gap:9px;background:var(--leaf);color:white;padding:0 18px;height:48px;border-radius:100px;text-decoration:none;font-size:0.84rem;font-weight:600;box-shadow:0 6px 24px rgba(46,184,122,0.4);transition:background 0.25s,box-shadow 0.25s;animation:floatBounce 3s ease-in-out infinite;}
 .wa-float:hover{background:#25a367;transform:translateY(-3px) !important;box-shadow:0 10px 30px rgba(46,184,122,0.5);animation:none;}
 .wa-float svg{flex-shrink:0;}
-@keyframes floatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+@keyframes floatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
 
 /* EXIT POPUP */
 .exit-overlay{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,0.55);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;}
@@ -665,10 +665,10 @@ textarea{min-height:95px;resize:vertical;}
 .exit-skip{display:block;margin-top:1rem;font-size:0.75rem;color:var(--soft);cursor:pointer;background:none;border:none;width:100%;text-align:center;}
 .exit-skip:hover{color:var(--dark);}
 
-/* CHATBOT */
-.chat-toggle{position:fixed;bottom:1.5rem;left:1.5rem;z-index:500;width:52px;height:52px;border-radius:50%;background:var(--coral);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(242,92,59,0.4);transition:all 0.25s;}
-.chat-toggle:hover{transform:scale(1.1);}
-.chat-bubble{position:fixed;bottom:6rem;left:1.5rem;z-index:500;width:320px;background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);display:none;flex-direction:column;max-height:480px;animation:popIn 0.25s ease;}
+/* CHATBOT (BOTTOM-LEFT) */
+.chat-toggle{position:fixed;bottom:var(--float-bottom,20px);left:1.25rem;z-index:500;width:48px;height:48px;border-radius:50%;background:var(--coral);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(242,92,59,0.4);transition:transform 0.25s,box-shadow 0.25s;flex-shrink:0;}
+.chat-toggle:hover{transform:scale(1.08);}
+.chat-bubble{position:fixed;bottom:calc(var(--float-bottom,20px) + 64px);left:1.25rem;z-index:500;width:320px;background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);display:none;flex-direction:column;max-height:480px;animation:popIn 0.25s ease;}
 .chat-bubble.open{display:flex;}
 .chat-header{background:linear-gradient(135deg,var(--coral),#d94e30);color:white;padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;}
 .chat-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-family:'Fraunces',serif;font-size:1rem;flex-shrink:0;}
@@ -755,7 +755,7 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
   .hiw-steps{grid-template-columns:1fr;gap:1.5rem;}
   .hiw-steps::before{display:none;}
   .tools-grid{grid-template-columns:repeat(2,1fr);}
-  .book{padding:4rem 1.25rem;}
+  .book{padding:4rem 1.25rem 6rem;}
   .book-inner{grid-template-columns:1fr;gap:2.5rem;}
   .book-left h2{font-size:2rem;}
   .f-grid{grid-template-columns:1fr;}
@@ -764,8 +764,8 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
   footer{padding:1.5rem 1.25rem;flex-direction:column;text-align:center;gap:0.75rem;}
   .footer-links{justify-content:center;}
   .wa-float .wa-label{display:none;}
-  .wa-float{padding:13px;border-radius:50%;width:52px;height:52px;justify-content:center;}
-  .chat-bubble{width:calc(100vw - 3rem);}
+  .wa-float{padding:0;border-radius:50%;width:48px;height:48px;justify-content:center;}
+  .chat-bubble{width:calc(100vw - 2.5rem);left:1.25rem;}
   .reel-wrap{border-radius:12px;aspect-ratio:16/9;}
 }
 @media(max-width:400px){
@@ -806,9 +806,9 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
   </div>
 </div>
 
-<!-- CHATBOT -->
+<!-- CHATBOT (BOTTOM-LEFT) -->
 <button class="chat-toggle" id="chatToggle" aria-label="Chat with WanderBot">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
 </button>
 <div class="chat-bubble" id="chatBubble">
   <div class="chat-header">
@@ -822,9 +822,9 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
   <div class="chat-options" id="chatOptions"></div>
 </div>
 
-<!-- FLOATING WHATSAPP -->
+<!-- FLOATING WHATSAPP (BOTTOM-RIGHT) -->
 <a href="https://wa.me/923322257029" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span class="wa-label">WhatsApp</span>
 </a>
 
@@ -1484,12 +1484,21 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
 </footer>
 
 <script>
-// ── PROGRESS BAR ──
+// ── PROGRESS BAR & FLOATING BUTTON FOOTER CLEARANCE ──
 const prog = document.getElementById('prog');
+const siteFooter = document.querySelector('footer');
+function updateFloatingPosition() {
+  if (!siteFooter) return;
+  const overlap = Math.max(0, window.innerHeight - siteFooter.getBoundingClientRect().top);
+  document.documentElement.style.setProperty('--float-bottom', (20 + overlap) + 'px');
+}
 window.addEventListener('scroll', () => {
   const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
   prog.style.width = pct + '%';
+  updateFloatingPosition();
 }, {passive:true});
+window.addEventListener('resize', updateFloatingPosition, {passive:true});
+updateFloatingPosition();
 
 // ── CURSOR GLOW (desktop only) ──
 const glow = document.getElementById('cursorGlow');
