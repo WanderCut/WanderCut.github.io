@@ -59,7 +59,7 @@
         "url": "https://wandercut.github.io/og-image.jpg"
       },
       "inLanguage": "en",
-      "dateModified": "2026-11-19"
+      "dateModified": "2026-12-15"
     },
     {
       "@type": "Person",
@@ -599,6 +599,13 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 select option{background:var(--white);}
 textarea{min-height:95px;resize:vertical;}
 .submit-btn{width:100%;padding:14px;border-radius:100px;background:var(--coral);color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;margin-top:0.4rem;box-shadow:0 6px 20px rgba(242,92,59,0.3);letter-spacing:0.02em;}
+.consent-row{display:flex;align-items:flex-start;gap:10px;margin:0.25rem 0 0.85rem;font-size:0.78rem;line-height:1.55;color:var(--mid);text-align:left;}
+.consent-row input[type="checkbox"]{width:16px;height:16px;min-width:16px;margin-top:2px;padding:0;accent-color:var(--coral);cursor:pointer;-webkit-appearance:checkbox;appearance:checkbox;background:transparent;border:none;border-radius:4px;}
+.consent-row a{color:var(--coral);text-decoration:underline;font-weight:600;}
+.consent-error{display:none;color:var(--coral);font-size:0.76rem;font-weight:600;margin:-0.35rem 0 0.75rem;text-align:left;}
+.consent-error.show{display:block;}
+.exit-consent{margin-top:0.85rem;margin-bottom:0.2rem;font-size:0.74rem;justify-content:center;}
+.exit-consent + .consent-error{margin:0.35rem 0 0;text-align:center;}
 .submit-btn:hover{background:#d94e30;transform:translateY(-1px);}
 .submit-btn:disabled{opacity:0.7;cursor:not-allowed;transform:none;}
 .success-msg{display:none;text-align:center;padding:2rem;}
@@ -662,7 +669,7 @@ footer span{color:var(--coral);}
 .footer-logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.1rem;color:var(--dark);transition:color 0.3s;}
 [data-theme="dark"] .footer-logo{color:var(--dark);}
 .footer-logo em{color:var(--coral);font-style:normal;}
-.footer-links{display:flex;gap:1.5rem;}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
 .footer-links a{font-size:0.84rem;font-weight:500;color:var(--mid);text-decoration:none;transition:color 0.2s;}
 .footer-links a:hover{color:var(--coral);}
 [data-theme="dark"] .footer-links a{color:var(--mid);}
@@ -753,9 +760,14 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
     <div class="exit-title">Before you go…</div>
     <p class="exit-sub">Get a free editing checklist — the exact 12-step process I use on every travel vlog.</p>
     <div class="exit-form">
-      <input type="email" id="exitEmail" placeholder="your@email.com">
+      <input type="email" id="exitEmail" placeholder="your@email.com" aria-label="Email address">
       <button id="exitSend">Send it</button>
     </div>
+    <label class="consent-row exit-consent" for="exitConsent">
+      <input type="checkbox" id="exitConsent">
+      <span>I agree to receive the checklist and accept the <a href="privacy.html">Privacy Policy</a>.</span>
+    </label>
+    <div class="consent-error" id="exitError" role="alert">Please check the consent box above to continue.</div>
     <button class="exit-skip" id="exitSkip">No thanks, I'll figure it out</button>
   </div>
 </div>
@@ -1406,6 +1418,11 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
           <label class="f-label" for="inp-details">About your content & style</label>
           <textarea id="inp-details" placeholder="Where do you travel? What vibe are you going for? Any editors or styles you love?"></textarea>
         </div>
+        <label class="consent-row" for="inp-consent">
+          <input type="checkbox" id="inp-consent">
+          <span>I agree to the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>, and consent to WanderCut storing my details to respond to my inquiry.</span>
+        </label>
+        <div class="consent-error" id="consentError" role="alert">Please agree to the Privacy Policy and Terms of Service before submitting.</div>
         <button class="submit-btn" id="submitBtn">Request a Discovery Call</button>
       </div>
       <div class="success-msg" id="successMsg">
@@ -1424,6 +1441,8 @@ h1 .h1-kicker{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size
   <div class="footer-links">
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
     <a href="https://www.upwork.com/freelancers/~01e16918a5f1bc6635?mp_source=share" target="_blank" rel="noopener noreferrer">Upwork</a>
     <a href="https://ytjobs.co/talent/profile/50897?r=535&utm_campaign=shareportfolio&utm_medium=social&utm_term=50897&utm_source=copylink" target="_blank" rel="noopener noreferrer">YT Jobs</a>
     <a href="https://wa.me/923322257029" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -1524,15 +1543,22 @@ document.getElementById('submitBtn').addEventListener('click', async function(e)
   const platform = document.getElementById('inp-platform').value;
   const freq     = document.getElementById('inp-freq').value;
   const details  = document.getElementById('inp-details').value.trim();
+  const consent  = document.getElementById('inp-consent');
+  const consentError = document.getElementById('consentError');
   if(!name || !email){ alert('Please enter your Name and Email.'); return; }
+  if(!consent.checked){ consentError.classList.add('show'); consent.focus(); return; }
+  consentError.classList.remove('show');
   const btn = this;
   btn.innerText = 'Sending…';
   btn.disabled = true;
   try {
     const formData = new URLSearchParams();
+    formData.append('source', 'discovery-call');
     formData.append('Name', name); formData.append('Email', email);
     formData.append('Handle', handle); formData.append('Platform', platform);
     formData.append('Frequency', freq); formData.append('Details', details);
+    formData.append('Consent', 'Accepted');
+    formData.append('ConsentTimestamp', new Date().toISOString());
     await fetch('https://script.google.com/macros/s/AKfycbzXQFkeXescazUlL4ADwUCkdIlPilDtR7-1yiZ6UNVy8JgYT1WMXY6TMfbgftGlU-7f/exec',
       {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:formData,redirect:'follow'});
     document.getElementById('formFields').style.display = 'none';
@@ -1559,21 +1585,23 @@ exitOverlay.addEventListener('click', e => { if(e.target === exitOverlay){ exitO
 
 document.getElementById('exitSend').addEventListener('click', async () => {
   const emailInput = document.getElementById('exitEmail');
+  const consent = document.getElementById('exitConsent');
+  const exitError = document.getElementById('exitError');
   const val = emailInput.value.trim();
   if(!val || !val.includes('@')){ emailInput.focus(); return; }
+  if(!consent.checked){ exitError.classList.add('show'); consent.focus(); return; }
+  exitError.classList.remove('show');
   const btn = document.getElementById('exitSend');
   btn.textContent = 'Sending…';
   btn.disabled = true;
   try {
     const formData = new URLSearchParams();
-    formData.append('sheetName', 'Exit pop-up');
-    formData.append('Sheet', 'Exit pop-up');
-    formData.append('sheet', 'Exit pop-up');
-    formData.append('tab', 'Exit pop-up');
+    formData.append('source', 'checklist');
     formData.append('Email', val);
     formData.append('Name', 'Exit Popup Lead');
     formData.append('Platform', 'Exit Popup');
     formData.append('Details', 'Requested 12-Step Travel Vlog Checklist');
+    formData.append('Consent', 'Accepted');
     formData.append('Date', new Date().toLocaleString());
     formData.append('Timestamp', new Date().toISOString());
     await fetch('https://script.google.com/macros/s/AKfycbzXQFkeXescazUlL4ADwUCkdIlPilDtR7-1yiZ6UNVy8JgYT1WMXY6TMfbgftGlU-7f/exec',
